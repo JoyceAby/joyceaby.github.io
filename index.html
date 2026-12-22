@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Baoyi An (安宝怡)</title>
+<meta name="author" content="Baoyi An">
+<meta name="description" content="Research and publications by Baoyi An on distributed AI systems, interconnects, and expert parallelism.">
+<meta property="og:title" content="Baoyi An (安宝怡)">
+<meta property="og:description" content="Research and publications by Baoyi An on AI infrastructure and distributed systems.">
+<meta property="og:type" content="profile">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Baoyi An", "alternateName": ["安宝怡"], "sameAs": ["https://orcid.org/0000-0001-9471-5223", "https://dblp.dagstuhl.de/pid/239/4414-2.html"], "knowsAbout": ["Distributed systems", "AI infrastructure", "Expert parallelism", "Mobile crowdsensing"]}</script>
+<style>
+* { box-sizing: border-box }
+:root {
+  color-scheme: light;
+  --ink: #17292e;
+  --copy: #2e3c40;
+  --muted: #55686d;
+  --link: #076568;
+  --rule: #d8e1e1;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 36px;
+}
+[hidden] { display: none !important }
+body { margin: 0; background: white; color: var(--copy); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased }
+h1,h2,h3,p,ul { margin: 0 }
+ul { list-style: none; padding: 0 }
+h1,h2 { font-family: var(--serif); color: var(--ink); font-weight: 500; line-height: 1.16; text-wrap: balance }
+strong,h3 { font-weight: 600; color: var(--ink) }
+a,button,summary { cursor: pointer; color: var(--link); text-decoration: none; text-underline-offset: .18em }
+button { border: 0; padding: 0; background: none; font: inherit }
+a:hover,button:hover,summary:hover { text-decoration: underline; text-decoration-thickness: 1px; color: #034a4b }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px }
+time { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted) }
+.page {
+  width: min(1100px, 91%); margin: 0 auto;
+  padding: clamp(42px, 5vw, 76px) 0 44px;
+  display: grid; grid-template-columns: 286px minmax(0,1fr);
+  column-gap: clamp(41px,5.35vw,74px);
+}
+.profile { align-self: start; position: sticky; top: 34px }
+.portrait {
+  width: clamp(136px,11.4vw,152px);
+  aspect-ratio: 4 / 5;
+  margin-bottom: 19px;
+  background: #f1f2f2;
+}
+.portrait img { display: block; width: 100%; height: auto }
+h1 { font-size: 2.8rem; letter-spacing: -.046em; line-height: 1.07; white-space: nowrap }
+h1 span { color: #50656a; font: 500 .48em/1.2 "Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif; letter-spacing: .04em; vertical-align: .1em; margin-left: .14em }
+.field { text-wrap: balance; font-size: .925rem; line-height: 1.45; margin-top: 11px; font-weight: 500; color: var(--ink); letter-spacing: -.015em }
+.links { font-weight: 500 }
+.contact { font-size: .93rem; margin-top: 15px }
+.links,.utilities,.resources,.section-title,.history div,#topics,footer,.dialog-header,.dialog-footer { display: flex; flex-wrap: wrap; align-items: baseline }
+.links { font-size: .878rem; gap: 4px 13px; margin-top: 6px }
+nav { border-top: 1px solid var(--rule); margin-top: 23px; max-width: 267px; padding-top: 16px; display: grid; justify-items: start; row-gap: 5px; font-size: .94rem }
+nav a { padding: 3px 0; color: var(--muted) }
+nav a[aria-current] { font-weight: 600; color: var(--link) }
+h2 { font-size: 1.78rem; letter-spacing: -.032em }
+section > h2, .section-title { margin-bottom: 17px }
+section + section { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--rule) }
+#research > p { font-size: 1.038rem; line-height: 1.63; text-wrap: pretty }
+#research p + p { margin-top: 11px }
+#research a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: #a1c3c2 }
+#research a:hover { text-decoration-color: currentColor }
+.work li { display: grid; grid-template-columns: 154px minmax(0,1fr); gap: 4px 17px; align-items: baseline; line-height: 1.55 }
+.work li + li { margin-top: 11px }
+.work a { font-size: .965rem; letter-spacing: -.012em; font-weight: 500 }
+.work p,.history li { font-size: .965rem; text-wrap: pretty }
+.work p { overflow-wrap: anywhere }
+.section-title,.history div,footer,.dialog-header { gap: 5px 14px; justify-content: space-between }
+.utilities,.resources,#list-end,.dialog-footer { font-size: .885rem; font-weight: 500; gap: 5px 16px }
+#topics { gap: 9px 12px; margin: 2px 0 24px; align-items: center; font-size: .91rem; color: var(--muted) }
+select { font: inherit; background: white; color: var(--link); border: 1px solid #b0c4c4; border-radius: 3px; padding: 5px 6px }
+.paper { display: grid; grid-template-columns: 97px minmax(0,1fr); gap: 4px 14px; align-items: baseline; line-height: 1.48; break-inside: avoid }
+.paper + .paper { margin-top: 24px }
+.venue { font-size: .86rem; line-height: 1.5; font-weight: 600; color: var(--ink) }
+.venue time { display: block; font-weight: 400; font-size: .88rem }
+.paper h3 { font-size: 1.048rem; line-height: 1.36; letter-spacing: -.012em; text-wrap: pretty }
+.authors { font-size: .913rem; margin-top: 4px; color: #394a4e }
+.authors strong { white-space: nowrap }
+.source { margin-top: 1px; color: var(--muted); font-size: .90rem }
+.resources { margin-top: 4px }
+#list-end, #archive { margin-top: 22px; margin-left: 111px }
+#archive { margin-left: 0 }
+summary { margin-bottom: 18px }
+.history li + li { margin-top: 15px }
+.history div { font-size: 1rem; align-items: first baseline; flex-wrap: nowrap; line-height: 1.45 }
+.history time,.honors time { font-size: .875rem; font-weight: 400 }
+.honors li { display: grid; grid-template-columns: 46px minmax(0,1fr) 260px; gap: 2px 12px; align-items: first baseline; font-size: .925rem; line-height: 1.49 }
+.honors li + li { margin-top: 11px }
+.honors [lang=zh] { font: 400 .845rem/1.6 "PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif; color: var(--muted); text-wrap: pretty }
+footer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 17px; margin-top: 35px }
+dialog { width: min(92%,690px); border: 1px solid #b4c8c8; padding: 21px 23px; color: var(--ink); background: white }
+dialog::backdrop { background: #13282f55 }
+.dialog-header strong { font: 1.35rem var(--serif) }
+.dialog-header button { font-size: .9rem }
+pre { font: 13px/1.55 Menlo,Consolas,monospace; white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px; background: #f1f6f6; max-height: 52vh; overflow: auto }
+#status { color: var(--muted) }
+@media (min-width: 981px) and (max-height: 700px) {
+  .profile { top: 18px }
+  .portrait { width: 118px; margin-bottom: 16px }
+  nav { row-gap: 1px; padding-top: 12px; margin-top: 18px }
+}
+@media (max-height: 620px) { .profile { position: static } }
+@media (min-width: 981px) and (max-width:1140px), (max-width: 780px) {
+  .honors li { grid-template-columns: 44px minmax(0,1fr) }
+  .honors [lang=zh] { grid-column: 2 }
+  .honors li + li { margin-top: 14px }
+}
+@media (max-width: 980px) {
+  .page { display: block; width: min(90%,740px); padding: 36px 0 }
+  .profile {
+    display: grid; grid-template-columns: minmax(0,1fr) max-content;
+    grid-template-rows: auto auto auto; column-gap: 18px;
+    align-items: center; align-content: center;
+    position: static; padding-bottom: 25px; margin-bottom: 25px;
+    border-bottom: 1px solid var(--rule)
+  }
+  .portrait { grid-column: 2; grid-row: 1 / 4; margin: 0; width: clamp(100px,14.5vw,119px) }
+  .profile h1, .field, .contact { grid-column: 1 }
+  nav { display: none }
+  .field { margin-top: 10px; font-size: 1rem }
+  .contact { margin-top: 11px; display: grid; justify-items: start; gap: 4px }
+  .links { margin: 0; font-size: .94rem; column-gap: 16px }
+}
+@media (max-width: 650px) {
+  :root { scroll-padding-top: 19px }
+  .page { width: auto; margin: 0 5.65vw; padding: 29px 0 25px }
+  h1 { font-size: 2.45rem }
+  h2 { font-size: 1.56rem }
+  .field { font-size: .985rem }
+  .profile { padding-bottom: 20px; margin-bottom: 21px }
+  .links { gap: 3px 15px; font-size: .92rem }
+  .links a, .utilities > *, .resources a { padding: 3px 0 }
+  #research > p,.work p,.history li { font-size: .97rem; line-height: 1.56 }
+  section + section { margin-top: 24px; padding-top: 21px }
+  section > h2, .section-title { margin-bottom: 13px }
+  .work li, .paper { display: block }
+  .work a { display: inline-block; margin-bottom: 2px; font-size: 1rem }
+  .paper + .paper { margin-top: 19px }
+  .venue { display: flex; gap: 6px; margin-bottom: 4px }
+  .authors,.source { font-size: .885rem }
+  .paper h3 { font-size: 1.015rem }
+  .history div { display: block }
+  .history time { display: block; margin: 2px 0 }
+  .honors li { grid-template-columns: 37px minmax(0,1fr); column-gap: 10px }
+  #list-end { margin-left: 0; margin-top: 18px }
+  footer { font-size: .82rem }
+}
+@media (max-width: 535px) {
+  .profile { column-gap: 12px; padding-bottom: 15px }
+  .portrait { width: clamp(74px,22.2vw,97px) }
+  .profile h1 { font-size: clamp(1.9rem,9.2vw,2.4rem) }
+  .field { margin-top: 6px; font-size: .93rem; line-height: 1.4 }
+  .contact { display: contents }
+  .contact > a { grid-column: 1; margin-top: 6px; font-size: .9rem; max-width: 100%; overflow-wrap: anywhere }
+  .links { grid-column: 1 / -1; column-gap: 17px; margin-top: 10px }
+}
+@media (max-width: 365px) {
+  .links { column-gap: 11px; font-size: .86rem }
+  .field { font-size: .92rem }
+  .contact > a { font-size: .84rem }
+}
+@media (max-width: 335px) {
+  .profile h1 { font-size: 1.72rem }
+  .field { font-size: .87rem }
+  .links { gap: 4px 11px }
+}
+@media print {
+  body { font-size: 10.5pt }
+  .page { display: block; width: 100%; padding: 0; margin: 0 }
+  .portrait { display: none }
+  .profile { display: block; position: static; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--rule) }
+  h1 { font-size: 23pt }
+  h2 { font-size: 15pt }
+  .field,.contact { margin-top: 5px; display: block }
+  .links { display: inline-flex; margin-left: 12px }
+  section + section { margin-top: 15px; padding-top: 13px }
+  .section-title,h2,h3 { break-after: avoid }
+  li,.paper { break-inside: avoid }
+  nav,.utilities,#list-end,#topics,dialog,.resources,#archive summary,footer a { display: none !important }
+}
+
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<header class="profile">
+<div class="portrait">
+<img src="portrait.webp" width="304" height="380" alt="Baoyi An" fetchpriority="high">
+</div>
+<h1>Baoyi An <span lang="zh">安宝怡</span></h1>
+<p class="field">AI Infrastructure and Distributed Systems</p>
+<div class="contact">
+<a href="mailto:anbaoyi@mail.ustc.edu.cn">anbaoyi@mail.ustc.edu.cn</a>
+<div class="links">
+<a id="cv" href="Baoyi_An_CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)" title="One-page CV (PDF)">CV</a>
+<a href="https://github.com/JoyceAby" rel="me">GitHub</a>
+<a href="https://gitcode.com/Joyce_An" rel="me">GitCode</a>
+<a href="https://dblp.dagstuhl.de/pid/239/4414-2.html" rel="me">DBLP</a>
+<a href="https://orcid.org/0000-0001-9471-5223" rel="me">ORCID</a>
+</div>
+</div>
+<nav aria-label="On this page">
+<a href="#research" aria-current="location">Research</a>
+<a href="#publications">Publications</a>
+<a href="#background">Education</a>
+<a href="#honors">Honors and Awards</a>
+<a href="#industry">Industry Experience</a>
+<a href="#opensource">Open Source</a>
+</nav>
+</header>
+<main>
+<section id="research">
+<h2>Research</h2>
+<p>I study communication between accelerators and expert parallelism in mixture-of-experts (MoE) models.</p>
+<p>My research also covers <a href="https://doi.org/10.1109/TON.2026.3748714">communication scheduling</a> and <a href="https://doi.org/10.1109/TON.2025.3635222">job placement</a> in GPU clusters, as well as <a href="https://arxiv.org/abs/2604.03298">lossless model compression</a> and <a href="https://proceedings.mlr.press/v267/huang25e.html">multi-view image compression</a>.</p>
+<p>I received my Ph.D. from the <a href="https://en.ustc.edu.cn/">University of Science and Technology of China</a> (USTC) in 2022. My doctoral research focused on participant recruitment and incentive design for mobile crowdsensing.</p>
+</section>
+<section id="publications">
+<div class="section-title">
+<h2 id="publication-title">Selected Publications</h2>
+<div class="utilities">
+<button id="toggle" hidden aria-controls="entries" aria-expanded="false">All 23 publications</button>
+<a href="Baoyi_An.bib" download="Baoyi_An.bib">Download BibTeX</a>
+</div>
+</div>
+<div id="topics" hidden>
+<label for="topic">Research area</label>
+<select id="topic">
+<option value="all">All areas</option>
+<option value="systems">Systems and networks</option>
+<option value="vision">Visual computing</option>
+<option value="mobile">Mobile computing</option>
+</select>
+<span id="count" role="status"></span>
+</div>
+<div id="entries">
+<article class="paper" data-index="0" data-area="systems" data-pick>
+<div class="venue"><span>ISCA</span> <time>2026</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/ISCA66397.2026.00100">ENEC: A Lossless AI Model Compression Method Enabling Fast Inference on Ascend NPUs</a></h3>
+<p class="authors">Jinwu Yang, Jiaan Wu, Zedong Liu, Xinyang Ma, Hairui Zhao, Yida Gu, Yuanhong Huang, Xingchen Liu, Wenjing Huang, Zheng Wei, Jing Xing, Yili Ma, Qingyi Zhang, <strong>Baoyi An</strong>, Zhongzhe Hu, Shaoteng Liu, Xia Zhu, Jiaxun Lu, Guangming Tan, Dingwen Tao</p>
+<p class="source"><em>ACM/IEEE International Symposium on Computer Architecture</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/ISCA66397.2026.00100">DOI</a><a href="https://arxiv.org/abs/2604.03298">arXiv</a><a class="bib" download="Yang2026ENEC.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BYang2026ENEC%2C%0A%20%20author%20%3D%20%7BJinwu%20Yang%20and%20Jiaan%20Wu%20and%20Zedong%20Liu%20and%20Xinyang%20Ma%20and%20Hairui%20Zhao%20and%20Yida%20Gu%20and%20Yuanhong%20Huang%20and%20Xingchen%20Liu%20and%20Wenjing%20Huang%20and%20Zheng%20Wei%20and%20Jing%20Xing%20and%20Yili%20Ma%20and%20Qingyi%20Zhang%20and%20Baoyi%20An%20and%20Zhongzhe%20Hu%20and%20Shaoteng%20Liu%20and%20Xia%20Zhu%20and%20Jiaxun%20Lu%20and%20Guangming%20Tan%20and%20Dingwen%20Tao%7D%2C%0A%20%20title%20%3D%20%7B%7BENEC%3A%20A%20Lossless%20AI%20Model%20Compression%20Method%20Enabling%20Fast%20Inference%20on%20Ascend%20NPUs%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BProceedings%20of%20the%2053rd%20ACM%2FIEEE%20Annual%20International%20Symposium%20on%20Computer%20Architecture%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20pages%20%3D%20%7B1319--1335%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FISCA66397.2026.00100%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FISCA66397.2026.00100%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="1" data-area="systems" data-pick>
+<div class="venue"><span>IEEE TON</span> <time>2026</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/TON.2026.3748714">OpDisPath: Optimal Communication Scheduling in GPU Clusters Through Disjoint Path Selection</a></h3>
+<p class="authors">Jianfeng Bao, Wenpeng Zhu, Gongming Zhao, Hongli Xu, Changbo Wu, <strong>Baoyi An</strong>, Zhen Yao, Ziheng Zhao, Li Li</p>
+<p class="source"><em>IEEE Transactions on Networking</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/TON.2026.3748714">DOI</a><a class="bib" download="Bao2026OpDisPath.bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BBao2026OpDisPath%2C%0A%20%20author%20%3D%20%7BJianfeng%20Bao%20and%20Wenpeng%20Zhu%20and%20Gongming%20Zhao%20and%20Hongli%20Xu%20and%20Changbo%20Wu%20and%20Baoyi%20An%20and%20Zhen%20Yao%20and%20Ziheng%20Zhao%20and%20Li%20Li%7D%2C%0A%20%20title%20%3D%20%7B%7BOpDisPath%3A%20Optimal%20Communication%20Scheduling%20in%20GPU%20Clusters%20Through%20Disjoint%20Path%20Selection%7D%7D%2C%0A%20%20journal%20%3D%20%7BIEEE%20Transactions%20on%20Networking%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20volume%20%3D%20%7B34%7D%2C%0A%20%20pages%20%3D%20%7B8011--8026%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FTON.2026.3748714%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FTON.2026.3748714%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="2" data-area="systems" data-pick>
+<div class="venue"><span>IEEE TON</span> <time>2026</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/TON.2025.3635222">Resource-Aware Distributed Training Job Placement for GPU Cluster Defragmentation</a></h3>
+<p class="authors">Gongming Zhao, Yichen Dong, Hongli Xu, Jin Fang, Zhen Yao, <strong>Baoyi An</strong>, Gangyi Luo, Chu Xu</p>
+<p class="source"><em>IEEE Transactions on Networking</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/TON.2025.3635222">DOI</a><a class="bib" download="Zhao2026ResourceAwar.bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BZhao2026ResourceAwar%2C%0A%20%20author%20%3D%20%7BGongming%20Zhao%20and%20Yichen%20Dong%20and%20Hongli%20Xu%20and%20Jin%20Fang%20and%20Zhen%20Yao%20and%20Baoyi%20An%20and%20Gangyi%20Luo%20and%20Chu%20Xu%7D%2C%0A%20%20title%20%3D%20%7B%7BResource-Aware%20Distributed%20Training%20Job%20Placement%20for%20GPU%20Cluster%20Defragmentation%7D%7D%2C%0A%20%20journal%20%3D%20%7BIEEE%20Transactions%20on%20Networking%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20volume%20%3D%20%7B34%7D%2C%0A%20%20pages%20%3D%20%7B1865--1881%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FTON.2025.3635222%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FTON.2025.3635222%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="5" data-area="vision" data-pick>
+<div class="venue"><span>ICML</span> <time>2025</time></div>
+<div class="record"><h3><a href="https://proceedings.mlr.press/v267/huang25e.html">3D-LMVIC: Learning-based Multi-View Image Compression with 3D Gaussian Geometric Priors</a></h3>
+<p class="authors">Yujun Huang, Bin Chen, Niu Lian, Xin Wang, <strong>Baoyi An</strong>, Tao Dai, Shu-Tao Xia</p>
+<p class="source"><em>International Conference on Machine Learning</em></p>
+<div class="resources"><a href="https://proceedings.mlr.press/v267/huang25e.html">Proceedings</a><a href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/huang25e/huang25e.pdf">PDF</a><a class="bib" download="Huang2025DLMVIC.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BHuang2025DLMVIC%2C%0A%20%20author%20%3D%20%7BYujun%20Huang%20and%20Bin%20Chen%20and%20Niu%20Lian%20and%20Xin%20Wang%20and%20Baoyi%20An%20and%20Tao%20Dai%20and%20Shu-Tao%20Xia%7D%2C%0A%20%20title%20%3D%20%7B%7B3D-LMVIC%3A%20Learning-based%20Multi-View%20Image%20Compression%20with%203D%20Gaussian%20Geometric%20Priors%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BProceedings%20of%20the%2042nd%20International%20Conference%20on%20Machine%20Learning%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20series%20%3D%20%7BProceedings%20of%20Machine%20Learning%20Research%7D%2C%0A%20%20publisher%20%3D%20%7BPMLR%7D%2C%0A%20%20volume%20%3D%20%7B267%7D%2C%0A%20%20pages%20%3D%20%7B25141--25158%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fproceedings.mlr.press%2Fv267%2Fhuang25e.html%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="12" data-area="systems" data-pick>
+<div class="venue"><span>ACM CoNEXT</span> <time>2024</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1145/3696396">EdgeCross: Cloud Scale Traffic Management at Peering Edges</a></h3>
+<p class="authors">Xiaoliang Wang, Penghui Mi, Yong Zhu, <strong>Baoyi An</strong>, Yinhua Wang, Lixiang Wang, Xuezhi Yu, Qiong Xie, Xiang Huang, Mingliang Yin, Chaoyang Ji, Wei Sun, Yihang Lv, Yuhang Chen, Cam-Tu Nguyen, Chen Tian, Xiaoming Fu</p>
+<p class="source"><em>Proceedings of the ACM on Networking</em></p>
+<div class="resources"><a href="https://doi.org/10.1145/3696396">DOI</a><a class="bib" download="Wang2024EdgeCross.bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BWang2024EdgeCross%2C%0A%20%20author%20%3D%20%7BXiaoliang%20Wang%20and%20Penghui%20Mi%20and%20Yong%20Zhu%20and%20Baoyi%20An%20and%20Yinhua%20Wang%20and%20Lixiang%20Wang%20and%20Xuezhi%20Yu%20and%20Qiong%20Xie%20and%20Xiang%20Huang%20and%20Mingliang%20Yin%20and%20Chaoyang%20Ji%20and%20Wei%20Sun%20and%20Yihang%20Lv%20and%20Yuhang%20Chen%20and%20Cam-Tu%20Nguyen%20and%20Chen%20Tian%20and%20Xiaoming%20Fu%7D%2C%0A%20%20title%20%3D%20%7B%7BEdgeCross%3A%20Cloud%20Scale%20Traffic%20Management%20at%20Peering%20Edges%7D%7D%2C%0A%20%20journal%20%3D%20%7BProceedings%20of%20the%20ACM%20on%20Networking%7D%2C%0A%20%20year%20%3D%20%7B2024%7D%2C%0A%20%20volume%20%3D%20%7B2%7D%2C%0A%20%20number%20%3D%20%7BCoNEXT4%7D%2C%0A%20%20pages%20%3D%20%7B24%3A1--24%3A23%7D%2C%0A%20%20doi%20%3D%20%7B10.1145%2F3696396%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1145%2F3696396%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="15" data-area="mobile" data-pick>
+<div class="venue"><span>IEEE TMC</span> <time>2023</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/TMC.2021.3107187">Secure Crowdsensed Data Trading Based on Blockchain</a></h3>
+<p class="authors"><strong>Baoyi An</strong>, Mingjun Xiao, An Liu, Yun Xu, Xiangliang Zhang, Qing Li</p>
+<p class="source"><em>IEEE Transactions on Mobile Computing</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/TMC.2021.3107187">DOI</a><a class="bib" download="An2023Secure.bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BAn2023Secure%2C%0A%20%20author%20%3D%20%7BBaoyi%20An%20and%20Mingjun%20Xiao%20and%20An%20Liu%20and%20Yun%20Xu%20and%20Xiangliang%20Zhang%20and%20Qing%20Li%7D%2C%0A%20%20title%20%3D%20%7B%7BSecure%20Crowdsensed%20Data%20Trading%20Based%20on%20Blockchain%7D%7D%2C%0A%20%20journal%20%3D%20%7BIEEE%20Transactions%20on%20Mobile%20Computing%7D%2C%0A%20%20year%20%3D%20%7B2023%7D%2C%0A%20%20volume%20%3D%20%7B22%7D%2C%0A%20%20number%20%3D%20%7B3%7D%2C%0A%20%20pages%20%3D%20%7B1763--1778%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FTMC.2021.3107187%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FTMC.2021.3107187%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="17" data-area="mobile" data-pick>
+<div class="venue"><span>ICDE</span> <time>2021</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/ICDE51399.2021.00029">Crowdsensing Data Trading based on Combinatorial Multi-Armed Bandit and Stackelberg Game</a></h3>
+<p class="authors"><strong>Baoyi An</strong>, Mingjun Xiao, An Liu, Xike Xie, Xiaofang Zhou</p>
+<p class="source"><em>IEEE International Conference on Data Engineering</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/ICDE51399.2021.00029">DOI</a><a class="bib" download="An2021Crowdsensing.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BAn2021Crowdsensing%2C%0A%20%20author%20%3D%20%7BBaoyi%20An%20and%20Mingjun%20Xiao%20and%20An%20Liu%20and%20Xike%20Xie%20and%20Xiaofang%20Zhou%7D%2C%0A%20%20title%20%3D%20%7B%7BCrowdsensing%20Data%20Trading%20based%20on%20Combinatorial%20Multi-Armed%20Bandit%20and%20Stackelberg%20Game%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BIEEE%2037th%20International%20Conference%20on%20Data%20Engineering%7D%2C%0A%20%20year%20%3D%20%7B2021%7D%2C%0A%20%20pages%20%3D%20%7B253--264%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FICDE51399.2021.00029%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FICDE51399.2021.00029%7D%0A%7D">BibTeX</a></div></div>
+</article>
+</div>
+<details id="archive">
+<summary>More publications (16)</summary>
+<article class="paper" data-index="3" data-area="vision">
+<div class="venue"><span>Pattern Recognition</span> <time>2026</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1016/j.patcog.2026.113193">Universal image restoration via task-adaptive diffusion degradation oriented model</a></h3>
+<p class="authors">Junxi Wu, Sicheng Pan, Naiqi Li, Bin Chen, <strong>Baoyi An</strong>, Zhi Wang, Yaowei Wang, Shu-Tao Xia</p>
+
+<div class="resources"><a href="https://doi.org/10.1016/j.patcog.2026.113193">DOI</a><a class="bib" download="Wu2026Universal.bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BWu2026Universal%2C%0A%20%20author%20%3D%20%7BJunxi%20Wu%20and%20Sicheng%20Pan%20and%20Naiqi%20Li%20and%20Bin%20Chen%20and%20Baoyi%20An%20and%20Zhi%20Wang%20and%20Yaowei%20Wang%20and%20Shu-Tao%20Xia%7D%2C%0A%20%20title%20%3D%20%7B%7BUniversal%20image%20restoration%20via%20task-adaptive%20diffusion%20degradation%20oriented%20model%7D%7D%2C%0A%20%20journal%20%3D%20%7BPattern%20Recognition%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20volume%20%3D%20%7B176%7D%2C%0A%20%20articleno%20%3D%20%7B113193%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.patcog.2026.113193%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1016%2Fj.patcog.2026.113193%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="4" data-area="vision">
+<div class="venue"><span>Pattern Recognition</span> <time>2026</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1016/j.patcog.2025.111848">Perceptual image compression with textual side information</a></h3>
+<p class="authors">Shiyu Qin, Bin Chen, Yujun Huang, <strong>Baoyi An</strong>, Tao Dai, Shu-Tao Xia</p>
+
+<div class="resources"><a href="https://doi.org/10.1016/j.patcog.2025.111848">DOI</a><a class="bib" download="Qin2026Perceptual.bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BQin2026Perceptual%2C%0A%20%20author%20%3D%20%7BShiyu%20Qin%20and%20Bin%20Chen%20and%20Yujun%20Huang%20and%20Baoyi%20An%20and%20Tao%20Dai%20and%20Shu-Tao%20Xia%7D%2C%0A%20%20title%20%3D%20%7B%7BPerceptual%20image%20compression%20with%20textual%20side%20information%7D%7D%2C%0A%20%20journal%20%3D%20%7BPattern%20Recognition%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20volume%20%3D%20%7B169%7D%2C%0A%20%20articleno%20%3D%20%7B111848%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.patcog.2025.111848%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1016%2Fj.patcog.2025.111848%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="6" data-area="vision">
+<div class="venue"><span>ICLR</span> <time>2025</time></div>
+<div class="record"><h3><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/fd8f0d6175c930e860bef686a6fcaeeb-Abstract-Conference.html">DiffPC: Diffusion-based High Perceptual Fidelity Image Compression with Semantic Refinement</a></h3>
+<p class="authors">Yichong Xia, Yimin Zhou, Jinpeng Wang, <strong>Baoyi An</strong>, Haoqian Wang, Yaowei Wang, Bin Chen</p>
+<p class="source"><em>International Conference on Learning Representations</em></p>
+<div class="resources"><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/fd8f0d6175c930e860bef686a6fcaeeb-Abstract-Conference.html">Proceedings</a><a class="bib" download="Xia2025DiffPC.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BXia2025DiffPC%2C%0A%20%20author%20%3D%20%7BYichong%20Xia%20and%20Yimin%20Zhou%20and%20Jinpeng%20Wang%20and%20Baoyi%20An%20and%20Haoqian%20Wang%20and%20Yaowei%20Wang%20and%20Bin%20Chen%7D%2C%0A%20%20title%20%3D%20%7B%7BDiffPC%3A%20Diffusion-based%20High%20Perceptual%20Fidelity%20Image%20Compression%20with%20Semantic%20Refinement%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BInternational%20Conference%20on%20Learning%20Representations%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fproceedings.iclr.cc%2Fpaper_files%2Fpaper%2F2025%2Fhash%2Ffd8f0d6175c930e860bef686a6fcaeeb-Abstract-Conference.html%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="7" data-area="vision">
+<div class="venue"><span>IEEE TPAMI</span> <time>2025</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/TPAMI.2025.3549986">MB-RACS: Measurement-Bounds-Based Rate-Adaptive Image Compressed Sensing Network</a></h3>
+<p class="authors">Yujun Huang, Bin Chen, Naiqi Li, <strong>Baoyi An</strong>, Shu-Tao Xia, Yaowei Wang</p>
+<p class="source"><em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/TPAMI.2025.3549986">DOI</a><a class="bib" download="Huang2025MBRACS.bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BHuang2025MBRACS%2C%0A%20%20author%20%3D%20%7BYujun%20Huang%20and%20Bin%20Chen%20and%20Naiqi%20Li%20and%20Baoyi%20An%20and%20Shu-Tao%20Xia%20and%20Yaowei%20Wang%7D%2C%0A%20%20title%20%3D%20%7B%7BMB-RACS%3A%20Measurement-Bounds-Based%20Rate-Adaptive%20Image%20Compressed%20Sensing%20Network%7D%7D%2C%0A%20%20journal%20%3D%20%7BIEEE%20Transactions%20on%20Pattern%20Analysis%20and%20Machine%20Intelligence%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20volume%20%3D%20%7B47%7D%2C%0A%20%20number%20%3D%20%7B7%7D%2C%0A%20%20pages%20%3D%20%7B5460--5474%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FTPAMI.2025.3549986%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FTPAMI.2025.3549986%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="8" data-area="vision">
+<div class="venue"><span>ICCV</span> <time>2025</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/ICCV51701.2025.01459">Cassic: Towards Content-Adaptive State-Space Models for Learned Image Compression</a></h3>
+<p class="authors">Shiyu Qin, Jinpeng Wang, Yimin Zhou, Bin Chen, Tianci Luo, <strong>Baoyi An</strong>, Tao Dai, Shu-Tao Xia, Yaowei Wang</p>
+<p class="source"><em>IEEE/CVF International Conference on Computer Vision</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/ICCV51701.2025.01459">DOI</a><a class="bib" download="Qin2025Cassic.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BQin2025Cassic%2C%0A%20%20author%20%3D%20%7BShiyu%20Qin%20and%20Jinpeng%20Wang%20and%20Yimin%20Zhou%20and%20Bin%20Chen%20and%20Tianci%20Luo%20and%20Baoyi%20An%20and%20Tao%20Dai%20and%20Shu-Tao%20Xia%20and%20Yaowei%20Wang%7D%2C%0A%20%20title%20%3D%20%7B%7BCassic%3A%20Towards%20Content-Adaptive%20State-Space%20Models%20for%20Learned%20Image%20Compression%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BProceedings%20of%20the%20IEEE%2FCVF%20International%20Conference%20on%20Computer%20Vision%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20pages%20%3D%20%7B15727--15736%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FICCV51701.2025.01459%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FICCV51701.2025.01459%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="9" data-area="systems">
+<div class="venue"><span>ACM MM</span> <time>2025</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1145/3746027.3754739">EDPC: Accelerating Lossless Compression via Lightweight Probability Models and Decoupled Parallel Dataflow</a></h3>
+<p class="authors">Zeyi Lu, Xiaoxiao Ma, Yujun Huang, Minxiao Chen, Bin Chen, <strong>Baoyi An</strong>, Shu-Tao Xia</p>
+<p class="source"><em>ACM International Conference on Multimedia</em></p>
+<div class="resources"><a href="https://doi.org/10.1145/3746027.3754739">DOI</a><a href="https://arxiv.org/abs/2507.18969">arXiv</a><a class="bib" download="Lu2025EDPC.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BLu2025EDPC%2C%0A%20%20author%20%3D%20%7BZeyi%20Lu%20and%20Xiaoxiao%20Ma%20and%20Yujun%20Huang%20and%20Minxiao%20Chen%20and%20Bin%20Chen%20and%20Baoyi%20An%20and%20Shu-Tao%20Xia%7D%2C%0A%20%20title%20%3D%20%7B%7BEDPC%3A%20Accelerating%20Lossless%20Compression%20via%20Lightweight%20Probability%20Models%20and%20Decoupled%20Parallel%20Dataflow%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BProceedings%20of%20the%2033rd%20ACM%20International%20Conference%20on%20Multimedia%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20pages%20%3D%20%7B7268--7276%7D%2C%0A%20%20doi%20%3D%20%7B10.1145%2F3746027.3754739%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1145%2F3746027.3754739%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="10" data-area="vision">
+<div class="venue"><span>ICASSP</span> <time>2025</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/ICASSP49660.2025.10888228">LNeRV: Learnable Hierarchical Encoding Improve Neural Representation Video Codec</a></h3>
+<p class="authors">Jiahong Chen, Xiang Liu, Bin Chen, <strong>Baoyi An</strong>, Tao Dai, Shu-Tao Xia</p>
+<p class="source"><em>IEEE International Conference on Acoustics, Speech and Signal Processing</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/ICASSP49660.2025.10888228">DOI</a><a class="bib" download="Chen2025LNeRV.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BChen2025LNeRV%2C%0A%20%20author%20%3D%20%7BJiahong%20Chen%20and%20Xiang%20Liu%20and%20Bin%20Chen%20and%20Baoyi%20An%20and%20Tao%20Dai%20and%20Shu-Tao%20Xia%7D%2C%0A%20%20title%20%3D%20%7B%7BLNeRV%3A%20Learnable%20Hierarchical%20Encoding%20Improve%20Neural%20Representation%20Video%20Codec%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BIEEE%20International%20Conference%20on%20Acoustics%2C%20Speech%20and%20Signal%20Processing%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20pages%20%3D%20%7B1--5%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FICASSP49660.2025.10888228%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FICASSP49660.2025.10888228%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="11" data-area="vision">
+<div class="venue"><span>IEEE TMM</span> <time>2025</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/TMM.2025.3604982">An Efficient Implicit Neural Representation Image Codec Based on Mixed Autoregressive Model for Low-Complexity Decoding</a></h3>
+<p class="authors">Xiang Liu, Jiahong Chen, Bin Chen, Zimo Liu, <strong>Baoyi An</strong>, Shu-Tao Xia, Zhi Wang</p>
+<p class="source"><em>IEEE Transactions on Multimedia</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/TMM.2025.3604982">DOI</a><a class="bib" download="Liu2025An.bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BLiu2025An%2C%0A%20%20author%20%3D%20%7BXiang%20Liu%20and%20Jiahong%20Chen%20and%20Bin%20Chen%20and%20Zimo%20Liu%20and%20Baoyi%20An%20and%20Shu-Tao%20Xia%20and%20Zhi%20Wang%7D%2C%0A%20%20title%20%3D%20%7B%7BAn%20Efficient%20Implicit%20Neural%20Representation%20Image%20Codec%20Based%20on%20Mixed%20Autoregressive%20Model%20for%20Low-Complexity%20Decoding%7D%7D%2C%0A%20%20journal%20%3D%20%7BIEEE%20Transactions%20on%20Multimedia%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20volume%20%3D%20%7B27%7D%2C%0A%20%20pages%20%3D%20%7B8355--8365%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FTMM.2025.3604982%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FTMM.2025.3604982%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="13" data-area="vision">
+<div class="venue"><span>IEEE IoT-J</span> <time>2024</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/JIOT.2024.3359774">CMCL: Cross-Modal Compressive Learning for Resource-Constrained Intelligent IoT Systems</a></h3>
+<p class="authors">Bin Chen, Dong Tang, Yujun Huang, <strong>Baoyi An</strong>, Yaowei Wang, Xuan Wang</p>
+<p class="source"><em>IEEE Internet of Things Journal</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/JIOT.2024.3359774">DOI</a><a class="bib" download="Chen2024CMCL.bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BChen2024CMCL%2C%0A%20%20author%20%3D%20%7BBin%20Chen%20and%20Dong%20Tang%20and%20Yujun%20Huang%20and%20Baoyi%20An%20and%20Yaowei%20Wang%20and%20Xuan%20Wang%7D%2C%0A%20%20title%20%3D%20%7B%7BCMCL%3A%20Cross-Modal%20Compressive%20Learning%20for%20Resource-Constrained%20Intelligent%20IoT%20Systems%7D%7D%2C%0A%20%20journal%20%3D%20%7BIEEE%20Internet%20of%20Things%20Journal%7D%2C%0A%20%20year%20%3D%20%7B2024%7D%2C%0A%20%20volume%20%3D%20%7B11%7D%2C%0A%20%20number%20%3D%20%7B15%7D%2C%0A%20%20pages%20%3D%20%7B25534--25542%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FJIOT.2024.3359774%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FJIOT.2024.3359774%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="14" data-area="vision">
+<div class="venue"><span>ICIP</span> <time>2024</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/ICIP51287.2024.10647754">Progressive Learning with Visual Prompt Tuning for Variable-Rate Image Compression</a></h3>
+<p class="authors">Shiyu Qin, Yi-Min Zhou, Jin-Peng Wang, Bin Chen, <strong>Baoyi An</strong>, Tao Dai, Shu-Tao Xia</p>
+<p class="source"><em>IEEE International Conference on Image Processing</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/ICIP51287.2024.10647754">DOI</a><a class="bib" download="Qin2024Progressive.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BQin2024Progressive%2C%0A%20%20author%20%3D%20%7BShiyu%20Qin%20and%20Yi-Min%20Zhou%20and%20Jin-Peng%20Wang%20and%20Bin%20Chen%20and%20Baoyi%20An%20and%20Tao%20Dai%20and%20Shu-Tao%20Xia%7D%2C%0A%20%20title%20%3D%20%7B%7BProgressive%20Learning%20with%20Visual%20Prompt%20Tuning%20for%20Variable-Rate%20Image%20Compression%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BIEEE%20International%20Conference%20on%20Image%20Processing%7D%2C%0A%20%20year%20%3D%20%7B2024%7D%2C%0A%20%20pages%20%3D%20%7B1767--1773%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FICIP51287.2024.10647754%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FICIP51287.2024.10647754%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="16" data-area="mobile">
+<div class="venue"><span>IEEE TMC</span> <time>2022</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/TMC.2021.3059346">CMAB-Based Reverse Auction for Unknown Worker Recruitment in Mobile Crowdsensing</a></h3>
+<p class="authors">Mingjun Xiao, <strong>Baoyi An</strong>, Jing Wang, Guoju Gao, Sheng Zhang, Jie Wu</p>
+<p class="source"><em>IEEE Transactions on Mobile Computing</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/TMC.2021.3059346">DOI</a><a class="bib" download="Xiao2022CMABBased.bib" href="data:application/x-bibtex;charset=utf-8,%40article%7BXiao2022CMABBased%2C%0A%20%20author%20%3D%20%7BMingjun%20Xiao%20and%20Baoyi%20An%20and%20Jing%20Wang%20and%20Guoju%20Gao%20and%20Sheng%20Zhang%20and%20Jie%20Wu%7D%2C%0A%20%20title%20%3D%20%7B%7BCMAB-Based%20Reverse%20Auction%20for%20Unknown%20Worker%20Recruitment%20in%20Mobile%20Crowdsensing%7D%7D%2C%0A%20%20journal%20%3D%20%7BIEEE%20Transactions%20on%20Mobile%20Computing%7D%2C%0A%20%20year%20%3D%20%7B2022%7D%2C%0A%20%20volume%20%3D%20%7B21%7D%2C%0A%20%20number%20%3D%20%7B10%7D%2C%0A%20%20pages%20%3D%20%7B3502--3518%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FTMC.2021.3059346%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FTMC.2021.3059346%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="18" data-area="mobile">
+<div class="venue"><span>MASS</span> <time>2021</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/MASS52906.2021.00090">FedDCS: Federated Learning Framework based on Dynamic Client Selection</a></h3>
+<p class="authors">Shutong Zou, Mingjun Xiao, Yin Xu, <strong>Baoyi An</strong>, Jun Zheng</p>
+<p class="source"><em>IEEE International Conference on Mobile Ad Hoc and Smart Systems</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/MASS52906.2021.00090">DOI</a><a class="bib" download="Zou2021FedDCS.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BZou2021FedDCS%2C%0A%20%20author%20%3D%20%7BShutong%20Zou%20and%20Mingjun%20Xiao%20and%20Yin%20Xu%20and%20Baoyi%20An%20and%20Jun%20Zheng%7D%2C%0A%20%20title%20%3D%20%7B%7BFedDCS%3A%20Federated%20Learning%20Framework%20based%20on%20Dynamic%20Client%20Selection%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BIEEE%2018th%20International%20Conference%20on%20Mobile%20Ad%20Hoc%20and%20Smart%20Systems%7D%2C%0A%20%20year%20%3D%20%7B2021%7D%2C%0A%20%20pages%20%3D%20%7B627--632%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FMASS52906.2021.00090%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FMASS52906.2021.00090%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="19" data-area="mobile">
+<div class="venue"><span>MASS</span> <time>2021</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/MASS52906.2021.00088">Blockchain-Based Double Auction for Edge Cloud Resource Trading with Differential Privacy</a></h3>
+<p class="authors">Jie Huang, Yin Xu, <strong>Baoyi An</strong>, Mingjun Xiao</p>
+<p class="source"><em>IEEE International Conference on Mobile Ad Hoc and Smart Systems</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/MASS52906.2021.00088">DOI</a><a class="bib" download="Huang2021BlockchainBa.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BHuang2021BlockchainBa%2C%0A%20%20author%20%3D%20%7BJie%20Huang%20and%20Yin%20Xu%20and%20Baoyi%20An%20and%20Mingjun%20Xiao%7D%2C%0A%20%20title%20%3D%20%7B%7BBlockchain-Based%20Double%20Auction%20for%20Edge%20Cloud%20Resource%20Trading%20with%20Differential%20Privacy%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BIEEE%2018th%20International%20Conference%20on%20Mobile%20Ad%20Hoc%20and%20Smart%20Systems%7D%2C%0A%20%20year%20%3D%20%7B2021%7D%2C%0A%20%20pages%20%3D%20%7B615--620%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FMASS52906.2021.00088%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FMASS52906.2021.00088%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="20" data-area="mobile">
+<div class="venue"><span>ICCCN</span> <time>2020</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1109/ICCCN49398.2020.9209731">CPchain: A Copyright-Preserving Crowdsourcing Data Trading Framework Based on Blockchain</a></h3>
+<p class="authors">Dingjie Sheng, Mingjun Xiao, An Liu, Xiang Zou, <strong>Baoyi An</strong>, Sheng Zhang</p>
+<p class="source"><em>International Conference on Computer Communications and Networks</em></p>
+<div class="resources"><a href="https://doi.org/10.1109/ICCCN49398.2020.9209731">DOI</a><a class="bib" download="Sheng2020CPchain.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BSheng2020CPchain%2C%0A%20%20author%20%3D%20%7BDingjie%20Sheng%20and%20Mingjun%20Xiao%20and%20An%20Liu%20and%20Xiang%20Zou%20and%20Baoyi%20An%20and%20Sheng%20Zhang%7D%2C%0A%20%20title%20%3D%20%7B%7BCPchain%3A%20A%20Copyright-Preserving%20Crowdsourcing%20Data%20Trading%20Framework%20Based%20on%20Blockchain%7D%7D%2C%0A%20%20booktitle%20%3D%20%7B29th%20International%20Conference%20on%20Computer%20Communications%20and%20Networks%7D%2C%0A%20%20year%20%3D%20%7B2020%7D%2C%0A%20%20pages%20%3D%20%7B1--9%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FICCCN49398.2020.9209731%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1109%2FICCCN49398.2020.9209731%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="21" data-area="mobile">
+<div class="venue"><span>DASFAA</span> <time>2019</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1007/978-3-030-18576-3_18">Truthful Crowdsensed Data Trading Based on Reverse Auction and Blockchain</a></h3>
+<p class="authors"><strong>Baoyi An</strong>, Mingjun Xiao, An Liu, Guoju Gao, Hui Zhao</p>
+<p class="source"><em>Database Systems for Advanced Applications</em></p>
+<div class="resources"><a href="https://doi.org/10.1007/978-3-030-18576-3_18">DOI</a><a class="bib" download="An2019Truthful.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BAn2019Truthful%2C%0A%20%20author%20%3D%20%7BBaoyi%20An%20and%20Mingjun%20Xiao%20and%20An%20Liu%20and%20Guoju%20Gao%20and%20Hui%20Zhao%7D%2C%0A%20%20title%20%3D%20%7B%7BTruthful%20Crowdsensed%20Data%20Trading%20Based%20on%20Reverse%20Auction%20and%20Blockchain%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BDatabase%20Systems%20for%20Advanced%20Applications%7D%2C%0A%20%20year%20%3D%20%7B2019%7D%2C%0A%20%20series%20%3D%20%7BLecture%20Notes%20in%20Computer%20Science%7D%2C%0A%20%20publisher%20%3D%20%7BSpringer%7D%2C%0A%20%20volume%20%3D%20%7B11446%7D%2C%0A%20%20pages%20%3D%20%7B292--309%7D%2C%0A%20%20doi%20%3D%20%7B10.1007%2F978-3-030-18576-3_18%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-030-18576-3_18%7D%0A%7D">BibTeX</a></div></div>
+</article>
+<article class="paper" data-index="22" data-area="mobile">
+<div class="venue"><span>DASFAA</span> <time>2019</time></div>
+<div class="record"><h3><a href="https://doi.org/10.1007/978-3-030-18579-4_39">Reverse-Auction-Based Competitive Order Assignment for Mobile Taxi-Hailing Systems</a></h3>
+<p class="authors">Hui Zhao, Mingjun Xiao, Jie Wu, An Liu, <strong>Baoyi An</strong></p>
+<p class="source"><em>Database Systems for Advanced Applications</em></p>
+<div class="resources"><a href="https://doi.org/10.1007/978-3-030-18579-4_39">DOI</a><a class="bib" download="Zhao2019ReverseAucti.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BZhao2019ReverseAucti%2C%0A%20%20author%20%3D%20%7BHui%20Zhao%20and%20Mingjun%20Xiao%20and%20Jie%20Wu%20and%20An%20Liu%20and%20Baoyi%20An%7D%2C%0A%20%20title%20%3D%20%7B%7BReverse-Auction-Based%20Competitive%20Order%20Assignment%20for%20Mobile%20Taxi-Hailing%20Systems%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BDatabase%20Systems%20for%20Advanced%20Applications%7D%2C%0A%20%20year%20%3D%20%7B2019%7D%2C%0A%20%20series%20%3D%20%7BLecture%20Notes%20in%20Computer%20Science%7D%2C%0A%20%20publisher%20%3D%20%7BSpringer%7D%2C%0A%20%20volume%20%3D%20%7B11447%7D%2C%0A%20%20pages%20%3D%20%7B660--677%7D%2C%0A%20%20doi%20%3D%20%7B10.1007%2F978-3-030-18579-4_39%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-030-18579-4_39%7D%0A%7D">BibTeX</a></div></div>
+</article>
+</details>
+<button id="list-end" hidden>View all 23 publications</button>
+</section>
+<section id="background">
+<h2>Education</h2>
+<ul class="history">
+<li><div><strong>University of Science and Technology of China</strong><time>2017–2022</time></div>Ph.D. in Computer Software and Theory</li>
+<li><div><strong>Nanjing Normal University</strong><time>2013–2017</time></div>Bachelor’s degree in Software Engineering</li>
+<li><div><strong>University of Oulu, Finland</strong><time>2016</time></div>Exchange student in Computer Science and Technology</li>
+</ul>
+</section>
+<section id="honors">
+<h2>Honors and Awards</h2>
+<ul class="honors">
+<li><time>2022</time><span>Outstanding Graduate, Anhui Province</span><span lang="zh">安徽省优秀毕业生</span></li>
+<li><time>2022</time><span>Outstanding Graduate, USTC</span><span lang="zh">中国科学技术大学优秀毕业生</span></li>
+<li><time>2021</time><span>National Scholarship for Doctoral Students</span><span lang="zh">博士研究生国家奖学金</span></li>
+<li><time>2021</time><span>Gusu Scholarship for Outstanding Students, First Prize</span><span lang="zh">姑苏优秀学生奖学金一等奖</span></li>
+<li><time>2016</time><span>Chinese Collegiate Computing Competition, Website Design<br>Second Prize (National) and First Prize (Jiangsu Province)</span><span lang="zh">中国大学生计算机设计大赛（网站设计类）<br>全国二等奖、江苏省一等奖</span></li>
+<li><time>2016</time><span>Outstanding Student Leader, Jiangsu Province</span><span lang="zh">江苏省优秀学生干部</span></li>
+<li><time>2015</time><span>National Scholarship for Undergraduates</span><span lang="zh">本科生国家奖学金</span></li>
+</ul>
+</section>
+<section id="industry">
+<h2>Industry Experience</h2>
+<ul class="history">
+<li><div><strong>Huawei Technologies</strong><time>2022–present</time></div>Computing Product Line and 2012 Laboratories</li>
+<li><div><strong>Alibaba DAMO Academy</strong><time>May–Aug 2021</time></div>Intern, Machine Intelligence Laboratory</li>
+</ul>
+</section>
+<section id="opensource">
+<h2>Open Source</h2>
+<ul class="work">
+<li><a href="https://gitcode.com/cann/shmem">CANN SHMEM</a><p>As a maintainer, I contribute to the library’s architecture and API design.</p></li>
+<li><a href="https://github.com/Ascend/DeepEP">DeepEP for Ascend</a><p>I work on system architecture, API design, and compute–communication fusion for MoE inference.</p></li>
+<li><a href="https://gitcode.com/Ascend/MoonEP">MoonEP for Ascend</a><p>My contributions focus on expert load balancing and zero-copy data sharing in MoE training.</p></li>
+</ul>
+</section>
+<footer><span>Last updated December 2026</span><a href="#top">Back to top</a></footer>
+</main>
+</div>
+<dialog id="citation" aria-labelledby="citation-title">
+<div class="dialog-header"><strong id="citation-title">BibTeX</strong><button id="close">Close</button></div>
+<pre id="bibtext" tabindex="0"></pre>
+<div class="dialog-footer"><button id="copy">Copy BibTeX</button><a id="single" download="citation.bib">Download .bib</a><span id="status" role="status"></span></div>
+</dialog>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const list = byId('entries'), archive = byId('archive');
+  const topic = byId('topic'), toggle = byId('toggle'), end = byId('list-end');
+  const articles = Array.from(document.querySelectorAll('.paper'));
+  const areas = Array.from(topic.options, option => option.value);
+  const total = articles.length;
+  let expanded = false;
+
+  function show(value, move = false) {
+    const area = areas.includes(value) ? value : 'selected';
+    expanded = area !== 'selected';
+    topic.value = expanded ? area : 'all';
+    let shown = 0;
+    for (const paper of articles) {
+      const include = expanded ? (area === 'all' || paper.dataset.area === area) : paper.hasAttribute('data-pick');
+      paper.hidden = !include;
+      if (include) shown++;
+    }
+    byId('publication-title').textContent = expanded ? 'Publications' : 'Selected Publications';
+    byId('topics').hidden = !expanded;
+    byId('count').textContent = shown + (shown === 1 ? ' publication' : ' publications');
+    toggle.textContent = expanded ? 'Selected publications' : 'All ' + total + ' publications';
+    end.textContent = expanded ? 'Back to selected publications' : 'View all ' + total + ' publications';
+    toggle.setAttribute('aria-expanded', String(expanded));
+    if (move) {
+      byId('publications').scrollIntoView({block: 'start'});
+      toggle.focus({preventScroll:true});
+    }
+    try {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      if (expanded) url.searchParams.set('papers', area);
+      else url.searchParams.delete('papers');
+      if (move) url.hash = 'publications';
+      history.replaceState(null, '', url);
+    } catch (_) {}
+  }
+  for (const item of articles.sort((a,b) => Number(a.dataset.index) - Number(b.dataset.index))) list.appendChild(item);
+  archive.remove();
+  show(new URLSearchParams(location.search).get('papers'));
+  toggle.hidden = end.hidden = false;
+  toggle.onclick = () => show(expanded ? 'selected' : 'all');
+  end.onclick = () => show(expanded ? 'selected' : 'all', true);
+  topic.onchange = () => show(topic.value);
+
+  const anchors = Array.from(document.querySelectorAll('nav a'));
+  const sections = anchors.map(a => byId(a.hash.slice(1)));
+  function markSection(){
+    const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
+    let active = 0;
+    for(let i=0;i<sections.length;i++){
+      if(sections[i].getBoundingClientRect().top <= 100) active=i;
+    }
+    if (bottom) {
+      const match=anchors.findIndex(a => a.hash===location.hash);
+      active = match>=0 && sections[match].getBoundingClientRect().top>=-18 ? match : anchors.length-1;
+    }
+    anchors.forEach((a,i) => {
+      if(i===active) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  let pending=false;
+  function update(){
+    if(!pending) requestAnimationFrame(()=>{ pending=false; markSection(); });
+    pending=true;
+  }
+  for (const ev of ['scroll','resize','hashchange']) window.addEventListener(ev,update,{passive:true});
+  update();
+  const cv = byId('cv'), pdf = cv.getAttribute('href');
+  if (pdf.startsWith('data:application/pdf;base64,') && typeof URL.createObjectURL === 'function') {
+    const bytes = Uint8Array.from(atob(pdf.split(',')[1]), c => c.charCodeAt(0));
+    cv.href = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+  }
+  const dialog = byId('citation'), code = byId('bibtext'), status = byId('status');
+  if (typeof dialog.showModal !== 'function') return;
+  for (const link of document.querySelectorAll('a.bib')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      e.preventDefault();
+      code.textContent = decodeURIComponent(link.getAttribute('href').split(',')[1]);
+      byId('single').href = link.href;
+      byId('single').download = link.download;
+      status.textContent = '';
+      dialog.showModal();
+      code.scrollTop = 0;
+    });
+  }
+  byId('close').onclick = () => dialog.close();
+  dialog.onclick = e => {
+    if (e.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+  };
+  byId('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = 'Copied';
+    } catch (_) {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Press Ctrl+C or Command+C to copy.';
+    }
+  };
+})();
+
+</script>
+</body>
+</html>
